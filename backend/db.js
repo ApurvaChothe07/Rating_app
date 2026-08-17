@@ -17,15 +17,17 @@ const pool = mysql.createPool({
 
 let isConnectedToMySQL = false;
 
+// Valid bcrypt hash for "Password123!"
+const DEMO_PASSWORD_HASH = '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC';
+
 // Fallback in-memory store if MySQL DB is not initialized/running yet
-// This guarantees smooth interview demos while maintaining 100% MySQL query execution when connected!
 const mockData = {
   users: [
-    { id: 1, name: 'System Administrator Account', email: 'admin@ratingapp.com', password: '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', address: '100 Technology Plaza, Tech City', role: 'ADMIN' },
-    { id: 2, name: 'Store Owner Alexander Smith', email: 'owner.alex@ratingapp.com', password: '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', address: '200 Commercial Way, Commerce City', role: 'STORE_OWNER' },
-    { id: 3, name: 'Store Owner Brenda Watson', email: 'owner.brenda@ratingapp.com', password: '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', address: '300 Enterprise Boulevard, Metro City', role: 'STORE_OWNER' },
-    { id: 4, name: 'Johnathan Alexander Doe Person', email: 'johnathan.doe@ratingapp.com', password: '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', address: '123 Residential Lane, Suburbia', role: 'NORMAL_USER' },
-    { id: 5, name: 'Samantha Elizabeth Johnson Customer', email: 'samantha.j@ratingapp.com', password: '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', address: '456 Maple Avenue, Hometown', role: 'NORMAL_USER' }
+    { id: 1, name: 'System Administrator Account', email: 'admin@ratingapp.com', password: DEMO_PASSWORD_HASH, address: '100 Technology Plaza, Tech City', role: 'ADMIN' },
+    { id: 2, name: 'Store Owner Alexander Smith', email: 'owner.alex@ratingapp.com', password: DEMO_PASSWORD_HASH, address: '200 Commercial Way, Commerce City', role: 'STORE_OWNER' },
+    { id: 3, name: 'Store Owner Brenda Watson', email: 'owner.brenda@ratingapp.com', password: DEMO_PASSWORD_HASH, address: '300 Enterprise Boulevard, Metro City', role: 'STORE_OWNER' },
+    { id: 4, name: 'Johnathan Alexander Doe Person', email: 'johnathan.doe@ratingapp.com', password: DEMO_PASSWORD_HASH, address: '123 Residential Lane, Suburbia', role: 'NORMAL_USER' },
+    { id: 5, name: 'Samantha Elizabeth Johnson Customer', email: 'samantha.j@ratingapp.com', password: DEMO_PASSWORD_HASH, address: '456 Maple Avenue, Hometown', role: 'NORMAL_USER' }
   ],
   stores: [
     { id: 1, name: 'Tech Emporium Store', email: 'contact@techemporium.com', address: '200 Commercial Way, Commerce City', owner_id: 2 },
@@ -49,9 +51,8 @@ export const testDbConnection = async () => {
     isConnectedToMySQL = true;
     return true;
   } catch (err) {
-    console.warn('⚠️  MySQL Connection warning:', err.message);
-    console.warn('💡 Tip: Execute database.sql in MySQL Workbench to connect directly to MySQL DB.');
-    console.warn('⚡ Using memory fallback mode for seamless offline testing.');
+    console.warn('⚠️  MySQL Connection notice:', err.message);
+    console.warn('⚡ Using seed data fallback for seamless testing.');
     isConnectedToMySQL = false;
     return false;
   }

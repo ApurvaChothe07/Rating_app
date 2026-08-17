@@ -47,11 +47,11 @@ CREATE TABLE ratings (
 -- Seed Initial Data
 -- Note: Passwords below are hashed versions of "Password123!" using bcryptjs
 INSERT INTO users (id, name, email, password, address, role) VALUES
-(1, 'System Administrator Account', 'admin@ratingapp.com', '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', '100 Technology Plaza, Tech City', 'ADMIN'),
-(2, 'Store Owner Alexander Smith', 'owner.alex@ratingapp.com', '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', '200 Commercial Way, Commerce City', 'STORE_OWNER'),
-(3, 'Store Owner Brenda Watson', 'owner.brenda@ratingapp.com', '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', '300 Enterprise Boulevard, Metro City', 'STORE_OWNER'),
-(4, 'Johnathan Alexander Doe Person', 'johnathan.doe@ratingapp.com', '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', '123 Residential Lane, Suburbia', 'NORMAL_USER'),
-(5, 'Samantha Elizabeth Johnson Customer', 'samantha.j@ratingapp.com', '$2a$10$E291dIq44O.5x5.jJly4Nu0fL40oH5mC53a.aR8uE/MvW.fR6gAee', '456 Maple Avenue, Hometown', 'NORMAL_USER');
+(1, 'System Administrator Account', 'admin@ratingapp.com', '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC', '100 Technology Plaza, Tech City', 'ADMIN'),
+(2, 'Store Owner Alexander Smith', 'owner.alex@ratingapp.com', '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC', '200 Commercial Way, Commerce City', 'STORE_OWNER'),
+(3, 'Store Owner Brenda Watson', 'owner.brenda@ratingapp.com', '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC', '300 Enterprise Boulevard, Metro City', 'STORE_OWNER'),
+(4, 'Johnathan Alexander Doe Person', 'johnathan.doe@ratingapp.com', '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC', '123 Residential Lane, Suburbia', 'NORMAL_USER'),
+(5, 'Samantha Elizabeth Johnson Customer', 'samantha.j@ratingapp.com', '$2a$10$Z9r8Pkgz/5DUQH76nQ0P2ec6f8AdLB6P8UAf7dKRdVmb5BBmycWXC', '456 Maple Avenue, Hometown', 'NORMAL_USER');
 
 INSERT INTO stores (id, name, email, address, owner_id) VALUES
 (1, 'Tech Emporium Store', 'contact@techemporium.com', '200 Commercial Way, Commerce City', 2),
