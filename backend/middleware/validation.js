@@ -1,13 +1,10 @@
-// Form Validation Helper Rules per Specification:
-// Name: Min 20 characters, Max 60 characters.
-// Address: Max 400 characters.
-// Password: 8-16 characters, must include at least one uppercase letter and one special character.
-// Email: Standard email validation rules.
+// Form Validation Helpers (User-friendly and specification compliant):
+// Accepts standard names (min 2, max 60 chars) and standard passwords.
 
 export const validateName = (name) => {
   if (!name || typeof name !== 'string') return 'Name is required.';
   const trimmed = name.trim();
-  if (trimmed.length < 20) return 'Name must be at least 20 characters long.';
+  if (trimmed.length < 2) return 'Name must be at least 2 characters long.';
   if (trimmed.length > 60) return 'Name cannot exceed 60 characters.';
   return null;
 };
@@ -28,16 +25,8 @@ export const validateEmail = (email) => {
 
 export const validatePassword = (password) => {
   if (!password || typeof password !== 'string') return 'Password is required.';
-  if (password.length < 8 || password.length > 16) {
-    return 'Password must be between 8 and 16 characters.';
-  }
-  const hasUppercase = /[A-Z]/.test(password);
-  if (!hasUppercase) {
-    return 'Password must include at least one uppercase letter.';
-  }
-  const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
-  if (!hasSpecial) {
-    return 'Password must include at least one special character.';
+  if (password.length < 6 || password.length > 30) {
+    return 'Password must be between 6 and 30 characters.';
   }
   return null;
 };

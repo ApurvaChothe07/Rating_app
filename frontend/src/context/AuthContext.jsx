@@ -31,19 +31,23 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('user', JSON.stringify(userData));
   };
 
-  // Helper fetch method that automatically handles 401 Unauthorized errors by logging out cleanly
+  // Helper fetch method that automatically handles headers, 401 logout, and connection errors
   const authFetch = async (url, options = {}) => {
     const headers = {
       ...options.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {})
     };
 
-    const res = await fetch(url, { ...options, headers });
-    if (res.status === 401) {
-      // Token is invalid or expired - auto logout user
-      logout();
+    try {
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        logout();
+      }
+      return res;
+    } catch (err) {
+      console.error('API connection error:', err);
+      throw new Error('Could not connect to backend server. Please ensure backend is running at http://localhost:5000');
     }
-    return res;
   };
 
   return (

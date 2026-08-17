@@ -390,13 +390,13 @@ export default function AdminDashboard() {
 
             <form onSubmit={handleAddUser}>
               <div className="form-group">
-                <label className="form-label">Full Name (20 to 60 characters)</label>
+                <label className="form-label">Full Name</label>
                 <input
                   type="text"
                   className="form-input"
                   value={newUser.name}
                   onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                  placeholder="e.g. System Administrator Secondary User"
+                  placeholder="e.g. John Doe"
                   required
                 />
               </div>
@@ -414,25 +414,25 @@ export default function AdminDashboard() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Password (8-16 chars, 1 Uppercase & 1 Special)</label>
+                <label className="form-label">Password</label>
                 <input
                   type="password"
                   className="form-input"
                   value={newUser.password}
                   onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                  placeholder="Password123!"
+                  placeholder="Enter password"
                   required
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">Address (Max 400 chars)</label>
+                <label className="form-label">Address</label>
                 <textarea
                   className="form-textarea"
                   rows="2"
                   value={newUser.address}
                   onChange={(e) => setNewUser({ ...newUser, address: e.target.value })}
-                  placeholder="Enter user address..."
+                  placeholder="Enter address..."
                   required
                 ></textarea>
               </div>
@@ -500,7 +500,7 @@ export default function AdminDashboard() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Address (Max 400 chars)</label>
+                <label className="form-label">Address</label>
                 <textarea
                   className="form-textarea"
                   rows="2"

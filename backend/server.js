@@ -20,7 +20,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 // API Routes
@@ -42,7 +42,7 @@ if (fs.existsSync(frontendDistPath)) {
     res.sendFile(path.join(frontendDistPath, 'index.html'));
   });
 } else {
-  // Root Fallback route if frontend dist isn't generated yet
+  // Root Fallback route
   app.get('/', (req, res) => {
     res.send(`
       <!DOCTYPE html>
@@ -57,8 +57,17 @@ if (fs.existsSync(frontendDistPath)) {
   });
 }
 
-// Start Express Server
-app.listen(PORT, async () => {
+// Start Express Server listening on 0.0.0.0
+const server = app.listen(PORT, '0.0.0.0', async () => {
   console.log(`Server running on http://localhost:${PORT}`);
   await testDbConnection();
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n❌ Error: Port ${PORT} is already in use by a background Node process.`);
+    console.error(`👉 Run this command in terminal to free port ${PORT}:\n   npx kill-port ${PORT}\n`);
+  } else {
+    console.error('Server error:', err);
+  }
 });

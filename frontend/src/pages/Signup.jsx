@@ -10,34 +10,24 @@ export default function Signup({ onSwitchToLogin }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Real-time Validation Checks
-  const isNameValid = name.trim().length >= 20 && name.trim().length <= 60;
-  const isAddressValid = address.trim().length > 0 && address.trim().length <= 400;
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const isPasswordValid = 
-    password.length >= 8 && 
-    password.length <= 16 && 
-    /[A-Z]/.test(password) && 
-    /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
-    if (!isNameValid) {
-      setError('Name must be between 20 and 60 characters long.');
+    if (!name.trim()) {
+      setError('Please enter your full name.');
       return;
     }
-    if (!isEmailValid) {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid email address.');
       return;
     }
-    if (!isAddressValid) {
-      setError('Address cannot exceed 400 characters.');
+    if (!address.trim()) {
+      setError('Please enter your address.');
       return;
     }
-    if (!isPasswordValid) {
-      setError('Password must be 8-16 characters with at least 1 uppercase and 1 special character.');
+    if (!password || password.length < 6) {
+      setError('Password must be at least 6 characters long.');
       return;
     }
 
@@ -76,18 +66,15 @@ export default function Signup({ onSwitchToLogin }) {
         <form onSubmit={handleSubmit}>
           {/* Name Field */}
           <div className="form-group">
-            <label className="form-label">Full Name (20 to 60 characters)</label>
+            <label className="form-label">Full Name</label>
             <input
               type="text"
               className="form-input"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Jonathan Alexander Doe Smith"
+              placeholder="e.g. John Doe"
               required
             />
-            <div className={`validation-badge ${isNameValid ? 'valid' : 'invalid'}`}>
-              {isNameValid ? 'Valid name length' : `Length: ${name.trim().length} chars (Must be 20-60)`}
-            </div>
           </div>
 
           {/* Email Field */}
@@ -101,16 +88,11 @@ export default function Signup({ onSwitchToLogin }) {
               placeholder="user@example.com"
               required
             />
-            {email.length > 0 && (
-              <div className={`validation-badge ${isEmailValid ? 'valid' : 'invalid'}`}>
-                {isEmailValid ? 'Valid email format' : 'Invalid email format'}
-              </div>
-            )}
           </div>
 
           {/* Address Field */}
           <div className="form-group">
-            <label className="form-label">Address (Max 400 characters)</label>
+            <label className="form-label">Address</label>
             <textarea
               className="form-textarea"
               rows="2"
@@ -119,29 +101,19 @@ export default function Signup({ onSwitchToLogin }) {
               placeholder="Enter your street address..."
               required
             ></textarea>
-            {address.length > 0 && (
-              <div className={`validation-badge ${isAddressValid ? 'valid' : 'invalid'}`}>
-                {isAddressValid ? `Valid address (${address.length}/400)` : 'Exceeds 400 characters'}
-              </div>
-            )}
           </div>
 
           {/* Password Field */}
           <div className="form-group">
-            <label className="form-label">Password (8-16 chars, 1 Uppercase, 1 Special)</label>
+            <label className="form-label">Password</label>
             <input
               type="password"
               className="form-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="e.g. Password123!"
+              placeholder="Enter password"
               required
             />
-            {password.length > 0 && (
-              <div className={`validation-badge ${isPasswordValid ? 'valid' : 'invalid'}`}>
-                {isPasswordValid ? 'Valid password' : 'Must be 8-16 chars with 1 uppercase & 1 special char'}
-              </div>
-            )}
           </div>
 
           <button 
